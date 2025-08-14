@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shorty — URL Shortener</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --fg:#111; --muted:#666; --bg:#fafafa; --card:#fff; --accent:#2563eb; --border:#e5e7eb; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color:var(--fg); background:linear-gradient(180deg,#f8fafc, #eef2ff); }
+    .container { max-width: 880px; margin: 48px auto; padding: 0 20px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; box-shadow: 0 6px 24px rgba(0,0,0,.04); }
+    .p { padding: 24px; }
+    h1 { font-size: 28px; margin:0 0 8px; }
+    p.muted { color:var(--muted); margin-top:0; }
+    label { display:block; font-weight:600; margin: 12px 0 6px; }
+    input[type="url"], input[type="text"], input[type="number"] {
+      width:100%; padding:12px 14px; border:1px solid var(--border); border-radius:10px; outline:none;
+    }
+    input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,.15); }
+    .row { display:grid; grid-template-columns: 1fr 200px; gap:12px; }
+    .btn { appearance:none; border:0; padding:12px 16px; border-radius:10px; font-weight:700; cursor:pointer; }
+    .btn-primary { background:var(--accent); color:#fff; }
+    .btn-outline { border:1px solid var(--border); background:#fff; }
+    .flex { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+    .list { border-top:1px dashed var(--border); margin-top:24px; padding-top:16px; }
+    .pill { font-size:12px; padding:4px 8px; border-radius:999px; background:#eef2ff; border:1px solid #e0e7ff; }
+    .err { color:#b91c1c; font-size:14px; }
+    code.small { background:#f3f4f6; padding:2px 6px; border-radius:6px; }
+    .footer { color:var(--muted); font-size:13px; margin-top:18px; text-align:center; }
+    @media (max-width: 720px) { .row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    {% block content %}{% endblock %}
+    <div class="footer">Made with Django • Shorty</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{% extends "links/base.html" %}
+{% block content %}
+<div class="card">
+  <div class="p">
+    <h1>Your short link is ready</h1>
+    <p class="muted">Share it anywhere. Scan the QR to open quickly on mobile.</p>
+    <div class="flex" style="align-items:flex-start;">
+      <div>
+        <div style="font-size:18px; font-weight:700; margin:8px 0;">
+          <a href="{{ short_url }}">{{ short_url }}</a>
+        </div>
+        <div class="muted" style="margin-bottom:12px;">Destination: {{ link.original_url }}</div>
+        <div class="flex">
+          <a class="btn btn-primary" href="{{ short_url }}" target="_blank" rel="noopener">Open</a>
+          <button class="btn btn-outline" type="button" onclick="navigator.clipboard.writeText('{{ short_url }}'); this.innerText='Copied!';">Copy</button>
+          <a class="btn btn-outline" href="{% url 'home' %}">Create another</a>
+        </div>
+        <div style="margin-top:16px;">
+          <span class="pill">Clicks: {{ link.click_count }}</span>
+          {% if link.expires_at %}<span class="pill">Expires: {{ link.expires_at|date:"M d, Y H:i" }}</span>{% else %}
+          <span class="pill">No expiry</span>{% endif %}
+          {% if link.last_accessed %}<span class="pill">Last accessed: {{ link.last_accessed|date:"M d, Y H:i" }}</span>{% endif %}
+          {% if link.note %}<span class="pill">Note: {{ link.note }}</span>{% endif %}
+        </div>
+      </div>
+      <img src="{% url 'qr_png' link.code %}" alt="QR" width="156" height="156" style="border:1px solid #e5e7eb; border-radius:10px; padding:6px; background:#fff;">
+    </div>
+  </div>
+</div>
+{% endblock %}

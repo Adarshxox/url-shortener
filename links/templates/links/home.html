@@ -1,0 +1,59 @@
+{% extends "links/base.html" %}
+{% block content %}
+<div class="card">
+  <div class="p">
+    <h1>Shorten your long URLs</h1>
+    <p class="muted">Create neat, trackable links with optional custom slugs and expiry.</p>
+
+    <form method="post" action="{% url 'create_link' %}">
+      {% csrf_token %}
+      <label for="id_original_url">Long URL</label>
+      {{ form.original_url }}
+
+      <div class="row">
+        <div>
+          <label for="id_custom_code">Custom slug (optional)</label>
+          {{ form.custom_code }}
+        </div>
+        <div>
+          <label for="id_expires_in_days">Expiry (days, optional)</label>
+          {{ form.expires_in_days }}
+        </div>
+      </div>
+
+      <label for="id_note">Note (optional)</label>
+      {{ form.note }}
+
+      {% if form.errors %}
+        <div class="err" style="margin-top:10px;">
+          {% for field, errs in form.errors.items %}
+            {% for e in errs %}• {{ e }}<br>{% endfor %}
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <div class="flex" style="margin-top:14px;">
+        <button class="btn btn-primary" type="submit">Shorten URL</button>
+        <a class="btn btn-outline" href="{% url 'admin:index' %}">Admin</a>
+      </div>
+    </form>
+
+    <div class="list">
+      <div class="flex" style="justify-content:space-between;">
+        <strong>Recent links</strong>
+        <span class="pill">{{ latest|length }} shown</span>
+      </div>
+      <ul>
+        {% for l in latest %}
+          <li style="margin:6px 0;">
+            <code class="small">{{ base_url }}{{ l.code }}</code>
+            → <span class="muted">{{ l.original_url|truncatechars:80 }}</span>
+          </li>
+        {% empty %}
+          <li class="muted">No links yet.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}
